@@ -7,7 +7,7 @@
     "#mongo": "./src/mongo.ts"
   },
   "devDependencies": {
-    "@data-fair/lib-express": "^2.1.0"
+    "@data-fair/lib-express": "^2.2.0"
   },
   "dependencies": {
     "@data-fair/lib-node": "^3.0.0",
