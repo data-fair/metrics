@@ -8,6 +8,17 @@
   </layout-resizable-card>
 </template>
 
+<i18n lang="yaml">
+en:
+  currentPeriod: Current period
+  noRequest: 0 requests
+  requestsTooltip: "{nb} requests totalling {bytes} | {nb} request totalling {bytes} | {nb} requests totalling {bytes}"
+fr:
+  currentPeriod: Période en cours
+  noRequest: 0 requête
+  requestsTooltip: "{nb} requête cumulant {bytes} | {nb} requête cumulant {bytes} | {nb} requêtes cumulant {bytes}"
+</i18n>
+
 <script setup lang="ts">
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
 import { useDisplay, useTheme } from 'vuetify'
@@ -117,14 +128,3 @@ onUnmounted(() => {
 
 <style scoped>
 </style>
-
-<i18n lang="yaml">
-en:
-  currentPeriod: Current period
-  noRequest: 0 requests
-  requestsTooltip: "{nb} requests totalling {bytes} | {nb} request totalling {bytes} | {nb} requests totalling {bytes}"
-fr:
-  currentPeriod: Période en cours
-  noRequest: 0 requête
-  requestsTooltip: "{nb} requête cumulant {bytes} | {nb} requête cumulant {bytes} | {nb} requêtes cumulant {bytes}"
-</i18n>

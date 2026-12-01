@@ -23,6 +23,29 @@
   />
 </template>
 
+<i18n lang="yaml">
+en:
+  period: Period
+  start: Start
+  end: End
+  last7Days: Last 7 days
+  lastWeek: Last week (Monday to Sunday)
+  last30Days: Last 30 days
+  lastMonth: Last full month
+  last360Days: Last 360 days
+  customPeriod: Custom period
+fr:
+  period: Période
+  start: Début
+  end: Fin
+  last7Days: 7 derniers jours
+  lastWeek: Dernière semaine (du lundi au dimanche)
+  last30Days: 30 derniers jours
+  lastMonth: Dernier mois écoulé
+  last360Days: 360 derniers jours
+  customPeriod: Période personnalisée
+</i18n>
+
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
@@ -110,26 +133,3 @@ onMounted(() => {
 
 <style scoped>
 </style>
-
-<i18n lang="yaml">
-en:
-  period: Period
-  start: Start
-  end: End
-  last7Days: Last 7 days
-  lastWeek: Last week (Monday to Sunday)
-  last30Days: Last 30 days
-  lastMonth: Last full month
-  last360Days: Last 360 days
-  customPeriod: Custom period
-fr:
-  period: Période
-  start: Début
-  end: Fin
-  last7Days: 7 derniers jours
-  lastWeek: Dernière semaine (du lundi au dimanche)
-  last30Days: 30 derniers jours
-  lastMonth: Dernier mois écoulé
-  last360Days: 360 derniers jours
-  customPeriod: Période personnalisée
-</i18n>

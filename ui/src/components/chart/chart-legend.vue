@@ -19,6 +19,15 @@
   </div>
 </template>
 
+<i18n lang="yaml">
+en:
+  selectedPeriod: Selected period
+  previousPeriod: Previous period
+fr:
+  selectedPeriod: Période sélectionnée
+  previousPeriod: Période précédente
+</i18n>
+
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
@@ -37,12 +46,3 @@ const { t } = useI18n()
   line-height: 20px;
 }
 </style>
-
-<i18n lang="yaml">
-en:
-  selectedPeriod: Selected period
-  previousPeriod: Previous period
-fr:
-  selectedPeriod: Période sélectionnée
-  previousPeriod: Période précédente
-</i18n>

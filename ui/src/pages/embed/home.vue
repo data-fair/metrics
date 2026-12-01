@@ -41,9 +41,9 @@
               v-model="owners"
               :loading="ownerLoading"
               :items="ownerItems"
+              :label="t('owner')"
               variant="outlined"
               density="compact"
-              :label="t('owner')"
               color="admin"
               class="mr-4"
               hide-details
@@ -62,8 +62,8 @@
           <v-switch
             v-if="adminMode"
             v-model="showAll"
-            color="admin"
             :label="t('showAllAccounts')"
+            color="admin"
             density="compact"
             class="ml-4 flex-grow-0 flex-shrink-0 text-admin text-no-wrap"
             hide-details
@@ -91,26 +91,26 @@
         >
           <chart-categories
             :title="t('chartTitles.apiCallsByOwner')"
-            category="owner"
             :filter="{ statusClass: 'ok', operationTrack: 'readDataAPI', ...adminFilter }"
             :periods="periods"
             :labels="ownerNames"
+            category="owner"
             @update:agg="onOwnerAgg"
           />
           <chart-categories
             :title="t('chartTitles.downloadsByOwner')"
-            category="owner"
             :filter="{ statusClass: 'ok', operationTrack: 'readDataFiles', ...adminFilter }"
             :periods="periods"
             :labels="ownerNames"
+            category="owner"
             @update:agg="onOwnerAgg"
           />
           <chart-categories
             :title="t('chartTitles.applicationOpeningsByOwner')"
-            category="owner"
             :filter="{ statusClass: 'ok', operationTrack: 'openApplication', ...adminFilter }"
             :periods="periods"
             :labels="ownerNames"
+            category="owner"
             @update:agg="onOwnerAgg"
           />
         </v-row>
@@ -140,27 +140,27 @@
           >
             <chart-categories
               :title="t('chartTitles.requestsByStatusClass')"
-              category="statusClass"
               :filter="adminFilter"
               :periods="periods"
               :labels="statusClassLabels"
+              category="statusClass"
               @update:agg="(v: any) => statusClassAgg = v"
             />
             <chart-categories
               :title="t('chartTitles.bytesByOperationTrack')"
-              category="operationTrack"
-              metric="bytes"
               :filter="adminFilter"
               :periods="periods"
               :labels="operationTrackLabels"
+              category="operationTrack"
+              metric="bytes"
             />
             <chart-categories
               :title="t('chartTitles.bytesByOwner')"
-              category="owner"
-              metric="bytes"
               :filter="adminFilter"
               :periods="periods"
               :labels="ownerNames"
+              category="owner"
+              metric="bytes"
               @update:agg="onOwnerAgg"
             />
           </v-row>
@@ -170,22 +170,22 @@
       <v-row density="compact">
         <chart-categories
           :title="t('chartTitles.downloadsByDataset')"
-          category="resource"
           :filter="{ statusClass: 'ok', operationTrack: 'readDataFiles', ...adminFilter }"
           :periods="periods"
+          category="resource"
         />
         <chart-categories
           :title="t('chartTitles.apiCallsByDataset')"
-          category="resource"
           :filter="{ statusClass: 'ok', operationTrack: 'readDataAPI', ...adminFilter }"
           :periods="periods"
+          category="resource"
           @update:agg="(v: any) => aggResultDataAPI = v"
         />
         <chart-categories
           :title="t('chartTitles.applicationOpenings')"
-          category="resource"
           :filter="{ statusClass: 'ok', operationTrack: 'openApplication', ...adminFilter }"
           :periods="periods"
+          category="resource"
         />
       </v-row>
 
@@ -207,9 +207,9 @@
           v-model="datasets"
           :loading="!aggResultDataAPI"
           :items="datasetItems"
+          :label="t('dataset')"
           variant="outlined"
           density="compact"
-          :label="t('dataset')"
           max-width="400"
           class="mr-4 my-2"
           hide-details
@@ -237,9 +237,9 @@
           v-model="refererDomains"
           :loading="refererDomainLoading"
           :items="refererDomainItems"
+          :label="t('refererDomain')"
           variant="outlined"
           density="compact"
-          :label="t('refererDomain')"
           max-width="400"
           class="mr-4 my-2"
           hide-details
@@ -265,9 +265,9 @@
           v-model="userClasses"
           :loading="userClassLoading"
           :items="userClassItems"
+          :label="t('userClass')"
           variant="outlined"
           density="compact"
-          :label="t('userClass')"
           max-width="400"
           class="mr-4 my-2"
           hide-details
@@ -299,6 +299,89 @@
     </template>
   </v-container>
 </template>
+
+<i18n lang="yaml">
+en:
+  export: Export
+  dataset: Dataset
+  refererDomain: Origin site
+  userClass: User category
+  unknown: Unknown
+  none: None
+  onPreviousPeriod: "{value} over the previous period"
+  chartTitles:
+    downloadsByDataset: Downloads / dataset
+    apiCallsByDataset: API calls / dataset
+    applicationOpenings: Application openings
+    apiCallsByOwner: API calls / owner
+    downloadsByOwner: Downloads / owner
+    applicationOpeningsByOwner: Application openings / owner
+    requestsByStatusClass: Requests / status class
+    bytesByOperationTrack: Volume / operation type
+    bytesByOwner: Volume / owner
+  owner: Owner
+  showAllAccounts: Show every account
+  adminMetrics:
+    requests: requests (any status) | request (any status) | requests (any status)
+    bytes: data volume served
+    errorRate: of errors (4xx and 5xx)
+  statusClasses:
+    info: Information (1xx)
+    ok: Success (2xx)
+    redirect: Redirect (3xx)
+    clientError: Client error (4xx)
+    serverError: Server error (5xx)
+  operationTracks:
+    readDataAPI: API calls
+    readDataFiles: Downloads
+    openApplication: Applications
+  userClasses:
+    anonymous: Anonymous
+    owner: Owner
+    external: External user
+    ownerAPIKey: Owner (API key)
+    externalAPIKey: External user (API key)
+fr:
+  export: Exporter
+  dataset: Jeu de données
+  refererDomain: Site d'origine
+  userClass: Catégorie d'utilisateur
+  unknown: Inconnu
+  none: Aucune
+  onPreviousPeriod: "{value} sur la période précédente"
+  chartTitles:
+    downloadsByDataset: Téléchargements / jeu de données
+    apiCallsByDataset: Appels API / jeu de données
+    applicationOpenings: Ouvertures de visualisations
+    apiCallsByOwner: Appels API / propriétaire
+    downloadsByOwner: Téléchargements / propriétaire
+    applicationOpeningsByOwner: Ouvertures de visualisations / propriétaire
+    requestsByStatusClass: Requêtes / classe de statut
+    bytesByOperationTrack: Volume / type d'opération
+    bytesByOwner: Volume / propriétaire
+  owner: Propriétaire
+  showAllAccounts: Voir tous les comptes
+  adminMetrics:
+    requests: requête (tous statuts) | requête (tous statuts) | requêtes (tous statuts)
+    bytes: volume de données servi
+    errorRate: d'erreurs (4xx et 5xx)
+  statusClasses:
+    info: Information (1xx)
+    ok: Succès (2xx)
+    redirect: Redirection (3xx)
+    clientError: Erreur client (4xx)
+    serverError: Erreur serveur (5xx)
+  operationTracks:
+    readDataAPI: Appels d'API
+    readDataFiles: Téléchargements
+    openApplication: Visualisations
+  userClasses:
+    anonymous: Anonyme
+    owner: Propriétaire
+    external: Utilisateur externe
+    ownerAPIKey: Propriétaire (clé d'API)
+    externalAPIKey: Utilisateur externe (clé d'API)
+</i18n>
 
 <script setup lang="ts">
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
@@ -525,86 +608,3 @@ watch([periods, userClassOptionFilter, () => userClasses.value.length > 0], asyn
   max-width: 748px;
 }
 </style>
-
-<i18n lang="yaml">
-en:
-  export: Export
-  dataset: Dataset
-  refererDomain: Origin site
-  userClass: User category
-  unknown: Unknown
-  none: None
-  onPreviousPeriod: "{value} over the previous period"
-  chartTitles:
-    downloadsByDataset: Downloads / dataset
-    apiCallsByDataset: API calls / dataset
-    applicationOpenings: Application openings
-    apiCallsByOwner: API calls / owner
-    downloadsByOwner: Downloads / owner
-    applicationOpeningsByOwner: Application openings / owner
-    requestsByStatusClass: Requests / status class
-    bytesByOperationTrack: Volume / operation type
-    bytesByOwner: Volume / owner
-  owner: Owner
-  showAllAccounts: Show every account
-  adminMetrics:
-    requests: requests (any status) | request (any status) | requests (any status)
-    bytes: data volume served
-    errorRate: of errors (4xx and 5xx)
-  statusClasses:
-    info: Information (1xx)
-    ok: Success (2xx)
-    redirect: Redirect (3xx)
-    clientError: Client error (4xx)
-    serverError: Server error (5xx)
-  operationTracks:
-    readDataAPI: API calls
-    readDataFiles: Downloads
-    openApplication: Applications
-  userClasses:
-    anonymous: Anonymous
-    owner: Owner
-    external: External user
-    ownerAPIKey: Owner (API key)
-    externalAPIKey: External user (API key)
-fr:
-  export: Exporter
-  dataset: Jeu de données
-  refererDomain: Site d'origine
-  userClass: Catégorie d'utilisateur
-  unknown: Inconnu
-  none: Aucune
-  onPreviousPeriod: "{value} sur la période précédente"
-  chartTitles:
-    downloadsByDataset: Téléchargements / jeu de données
-    apiCallsByDataset: Appels API / jeu de données
-    applicationOpenings: Ouvertures de visualisations
-    apiCallsByOwner: Appels API / propriétaire
-    downloadsByOwner: Téléchargements / propriétaire
-    applicationOpeningsByOwner: Ouvertures de visualisations / propriétaire
-    requestsByStatusClass: Requêtes / classe de statut
-    bytesByOperationTrack: Volume / type d'opération
-    bytesByOwner: Volume / propriétaire
-  owner: Propriétaire
-  showAllAccounts: Voir tous les comptes
-  adminMetrics:
-    requests: requête (tous statuts) | requête (tous statuts) | requêtes (tous statuts)
-    bytes: volume de données servi
-    errorRate: d'erreurs (4xx et 5xx)
-  statusClasses:
-    info: Information (1xx)
-    ok: Succès (2xx)
-    redirect: Redirection (3xx)
-    clientError: Erreur client (4xx)
-    serverError: Erreur serveur (5xx)
-  operationTracks:
-    readDataAPI: Appels d'API
-    readDataFiles: Téléchargements
-    openApplication: Visualisations
-  userClasses:
-    anonymous: Anonyme
-    owner: Propriétaire
-    external: Utilisateur externe
-    ownerAPIKey: Propriétaire (clé d'API)
-    externalAPIKey: Utilisateur externe (clé d'API)
-</i18n>

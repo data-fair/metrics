@@ -4,10 +4,10 @@
     :label="label"
     prepend-icon=""
     style="flex: 0 0 150px; width: 150px;"
-    hide-details
     variant="outlined"
     density="compact"
     class="mr-4"
+    hide-details
     @update:model-value="(v: any) => $emit('update:modelValue', date.toISO(v))"
   />
 </template>
