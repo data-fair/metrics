@@ -1,8 +1,9 @@
 import { resolve } from 'node:path'
 import express from 'express'
-import { errorHandler, createSiteMiddleware, createSpaMiddleware } from '@data-fair/lib-express/index.js'
+import { errorHandler, createSiteMiddleware, createSpaMiddleware, createPingHandler } from '@data-fair/lib-express/index.js'
 import dailyApiMetricsRouter from './daily-api-metrics/router.ts'
 import adminRouter from './admin.ts'
+import { ownChecks } from './health.ts'
 import apiDocs from '../contract/api-docs.ts'
 import { readAgentSkill } from '../contract/skills.ts'
 import config, { uiConfig } from '#config'
@@ -31,6 +32,8 @@ app.get('/api/agents/skills/:file', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300')
   res.type('text/markdown').send(body)
 })
+
+app.get('/api/ping', createPingHandler(ownChecks))
 
 app.use('/api/daily-api-metrics', dailyApiMetricsRouter)
 app.use('/api/admin', adminRouter)
