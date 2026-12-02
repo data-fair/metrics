@@ -9,6 +9,51 @@
   </layout-resizable-card>
 </template>
 
+<i18n lang="yaml">
+en:
+  currentPeriod: Current period
+  previousPeriod: Previous period
+  unknown: Unknown
+  none: None
+  others: "{nb} others | {nb} other | {nb} others"
+  requestsTooltip: "{nb} requests totalling {bytes} | {nb} request totalling {bytes} | {nb} requests totalling {bytes}"
+  previousRequestsTooltip: "{nb} requests totalling {bytes} over the previous period | {nb} request totalling {bytes} over the previous period | {nb} requests totalling {bytes} over the previous period"
+  fetchError: Error while fetching the metrics
+  userClass:
+    anonymous: Anonymous
+    owner: Owner
+    external: External user
+    ownerAPIKey: Owner (API key)
+    externalAPIKey: External user (API key)
+  refererCategory:
+    backoffice: Back-office
+    embed: Embedded views
+    app: Applications
+    mcp: MCP
+    other: Other
+fr:
+  currentPeriod: Période en cours
+  previousPeriod: Période précédente
+  unknown: Inconnu
+  none: Aucune
+  others: "{nb} autre | {nb} autre | {nb} autres"
+  requestsTooltip: "{nb} requête cumulant {bytes} | {nb} requête cumulant {bytes} | {nb} requêtes cumulant {bytes}"
+  previousRequestsTooltip: "{nb} requête cumulant {bytes} sur la période précédente | {nb} requête cumulant {bytes} sur la période précédente | {nb} requêtes cumulant {bytes} sur la période précédente"
+  fetchError: Erreur pendant la récupération des métriques
+  userClass:
+    anonymous: Anonyme
+    owner: Propriétaire
+    external: Utilisateur externe
+    ownerAPIKey: Propriétaire (clé d'API)
+    externalAPIKey: Utilisateur externe (clé d'API)
+  refererCategory:
+    backoffice: Back-office
+    embed: Vues embarquées
+    app: Applications
+    mcp: MCP
+    other: Autre
+</i18n>
+
 <script setup lang="ts">
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
 import { useDisplay, useTheme } from 'vuetify'
@@ -242,48 +287,3 @@ onUnmounted(() => {
 
 <style scoped>
 </style>
-
-<i18n lang="yaml">
-en:
-  currentPeriod: Current period
-  previousPeriod: Previous period
-  unknown: Unknown
-  none: None
-  others: "{nb} others | {nb} other | {nb} others"
-  requestsTooltip: "{nb} requests totalling {bytes} | {nb} request totalling {bytes} | {nb} requests totalling {bytes}"
-  previousRequestsTooltip: "{nb} requests totalling {bytes} over the previous period | {nb} request totalling {bytes} over the previous period | {nb} requests totalling {bytes} over the previous period"
-  fetchError: Error while fetching the metrics
-  userClass:
-    anonymous: Anonymous
-    owner: Owner
-    external: External user
-    ownerAPIKey: Owner (API key)
-    externalAPIKey: External user (API key)
-  refererCategory:
-    backoffice: Back-office
-    embed: Embedded views
-    app: Applications
-    mcp: MCP
-    other: Other
-fr:
-  currentPeriod: Période en cours
-  previousPeriod: Période précédente
-  unknown: Inconnu
-  none: Aucune
-  others: "{nb} autre | {nb} autre | {nb} autres"
-  requestsTooltip: "{nb} requête cumulant {bytes} | {nb} requête cumulant {bytes} | {nb} requêtes cumulant {bytes}"
-  previousRequestsTooltip: "{nb} requête cumulant {bytes} sur la période précédente | {nb} requête cumulant {bytes} sur la période précédente | {nb} requêtes cumulant {bytes} sur la période précédente"
-  fetchError: Erreur pendant la récupération des métriques
-  userClass:
-    anonymous: Anonyme
-    owner: Propriétaire
-    external: Utilisateur externe
-    ownerAPIKey: Propriétaire (clé d'API)
-    externalAPIKey: Utilisateur externe (clé d'API)
-  refererCategory:
-    backoffice: Back-office
-    embed: Vues embarquées
-    app: Applications
-    mcp: MCP
-    other: Autre
-</i18n>

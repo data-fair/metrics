@@ -17,52 +17,30 @@
     />
     <chart-categories
       :title="t('apiCallsByDataset')"
-      category="resource"
       :filter="{ ...viaAppFilter, operationTrack: 'readDataAPI' }"
       :periods="periods"
+      category="resource"
     />
     <chart-categories
       :title="t('openingsByRefererDomain')"
-      category="refererDomain"
       :filter="openingsFilter"
       :periods="periods"
+      category="refererDomain"
     />
     <chart-categories
       :title="t('openingsByUserClass')"
-      category="userClass"
       :filter="openingsFilter"
       :periods="periods"
+      category="userClass"
     />
     <chart-categories
       :title="t('openingsByRefererCategory')"
-      category="refererCategory"
       :filter="openingsFilter"
       :periods="periods"
+      category="refererCategory"
     />
   </v-row>
 </template>
-
-<script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-import type { TotalDef } from '~/components/chart/chart-totals.vue'
-
-const props = defineProps<{
-  applicationId: string
-  periods: Record<string, any>
-}>()
-
-const { t } = useI18n()
-
-const openingsFilter = computed(() => ({ statusClass: 'ok', resourceType: 'applications', resourceId: props.applicationId }))
-// the API calls are recorded on the datasets, the application is only their referer
-const viaAppFilter = computed(() => ({ statusClass: 'ok', refererApp: props.applicationId }))
-
-const totals = computed<TotalDef[]>(() => [
-  { title: value => t('openings', value), filter: { ...openingsFilter.value, operationTrack: 'openApplication' }, metric: 'nbRequests' },
-  { title: value => t('apiCalls', value), filter: { ...viaAppFilter.value, operationTrack: 'readDataAPI' }, metric: 'nbRequests' },
-  { title: () => t('loadedVolume'), filter: viaAppFilter.value, metric: 'bytes' }
-])
-</script>
 
 <i18n lang="yaml">
 en:
@@ -86,3 +64,25 @@ fr:
   openingsByUserClass: Ouvertures / catégorie d'utilisateur
   openingsByRefererCategory: Ouvertures / consommateurs
 </i18n>
+
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import type { TotalDef } from '~/components/chart/chart-totals.vue'
+
+const props = defineProps<{
+  applicationId: string
+  periods: Record<string, any>
+}>()
+
+const { t } = useI18n()
+
+const openingsFilter = computed(() => ({ statusClass: 'ok', resourceType: 'applications', resourceId: props.applicationId }))
+// the API calls are recorded on the datasets, the application is only their referer
+const viaAppFilter = computed(() => ({ statusClass: 'ok', refererApp: props.applicationId }))
+
+const totals = computed<TotalDef[]>(() => [
+  { title: value => t('openings', value), filter: { ...openingsFilter.value, operationTrack: 'openApplication' }, metric: 'nbRequests' },
+  { title: value => t('apiCalls', value), filter: { ...viaAppFilter.value, operationTrack: 'readDataAPI' }, metric: 'nbRequests' },
+  { title: () => t('loadedVolume'), filter: viaAppFilter.value, metric: 'bytes' }
+])
+</script>

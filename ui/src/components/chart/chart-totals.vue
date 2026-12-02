@@ -12,6 +12,13 @@
   </v-row>
 </template>
 
+<i18n lang="yaml">
+en:
+  onPreviousPeriod: "{value} over the previous period"
+fr:
+  onPreviousPeriod: "{value} sur la période précédente"
+</i18n>
+
 <script setup lang="ts">
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
 import { useI18n } from 'vue-i18n'
@@ -66,10 +73,3 @@ const totals = computed(() => props.defs.map((def, i) => {
   }
 }))
 </script>
-
-<i18n lang="yaml">
-en:
-  onPreviousPeriod: "{value} over the previous period"
-fr:
-  onPreviousPeriod: "{value} sur la période précédente"
-</i18n>

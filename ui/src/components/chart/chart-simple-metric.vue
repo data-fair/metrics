@@ -1,8 +1,8 @@
 <template>
   <v-card
+    :loading="loading"
     class="text-center"
     variant="text"
-    :loading="loading"
   >
     <v-card-title class="text-display-medium py-4">
       {{ value }}

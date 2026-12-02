@@ -1,7 +1,7 @@
 <template>
   <v-col
-    cols="12"
     :sm="large ? 12 : 4"
+    cols="12"
   >
     <v-card
       :variant="large ? 'outlined' : 'text'"
@@ -15,10 +15,10 @@
         <!-- Expand/Collapse Button -->
         <v-btn
           v-if="$vuetify.display.mdAndUp && (large || hover)"
-          variant="flat"
-          style="position: absolute; right:0; top: 0;"
           :icon="mdiImageSizeSelectSmall"
           :title="large ? t('collapse') : t('expand')"
+          variant="flat"
+          style="position: absolute; right:0; top: 0;"
           @click="toggle"
         />
       </v-card-title>
@@ -36,6 +36,15 @@
     </v-card>
   </v-col>
 </template>
+
+<i18n lang="yaml">
+en:
+  collapse: Collapse
+  expand: Expand
+fr:
+  collapse: Réduire
+  expand: Agrandir
+</i18n>
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
@@ -63,12 +72,3 @@ const toggle = () => {
 
 <style scoped>
 </style>
-
-<i18n lang="yaml">
-en:
-  collapse: Collapse
-  expand: Expand
-fr:
-  collapse: Réduire
-  expand: Agrandir
-</i18n>
