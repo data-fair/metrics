@@ -69,7 +69,7 @@ The tests run with [Playwright](https://playwright.dev/), in `tests/features/<fe
 
 - `unit`: pure functions (the daemon's parsing of a log line, the scopes, the agent surface), no server;
 - `api`: the api and the daemon of the running dev environment, through nginx;
-- `e2e`: the UI in chromium (`npx playwright install chromium` once), logged in by `tests/fixtures/login.ts`.
+- `e2e`: the UI in chromium (`npx playwright install chromium` once), logged in by `tests/fixtures/login.ts` over the shared helper `@data-fair/lib-node/playwright-login.js`.
 
 The dev environment is the test environment: the api and e2e tests write their fixtures in the development database,
 in the prefixed test sub-space `test_metrics_`. Their accounts live in simple-directory's mongo storage
