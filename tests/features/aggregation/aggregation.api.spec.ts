@@ -226,8 +226,8 @@ test.describe('aggregation of daily metrics', () => {
     test('splits by owner in the rows format', async () => {
       const result = await agg({ split: 'owner', showAll: 'true', format: 'rows' })
       assert.equal(result.count, 3)
-      // 3 records of duration 1 for 170 requests
-      assert.deepEqual(result.results[1], { ownerType: 'organization', ownerId: 'test_metrics_orga1', nbRequests: 170, bytes: 17000, meanDuration: 3 / 170 })
+      // 3 records of duration 1 for 170 requests: the mean rounded to the millisecond (agents read it)
+      assert.deepEqual(result.results[1], { ownerType: 'organization', ownerId: 'test_metrics_orga1', nbRequests: 170, bytes: 17000, meanDuration: 0.018 })
     })
 
     test('splits the active account by owner without showAll', async () => {
