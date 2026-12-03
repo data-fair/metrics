@@ -212,14 +212,15 @@ export const aggRows = async (account: Account, query: AggQuery): Promise<AggRow
   ]).toArray()
 
   const total = result?.total[0]
+  // the rows are read by agents: whole bytes, a mean duration to the millisecond, not 17 digits of either
   return {
     nbRequests: total?.nbRequests ?? 0,
-    bytes: total?.bytes ?? 0,
+    bytes: Math.round(total?.bytes ?? 0),
     count: total?.count ?? 0,
     results: (result?.results ?? []).map((r: any) => {
-      const row: AggRowsResult['results'][number] = { ...r._id, nbRequests: r.nbRequests, bytes: r.bytes }
+      const row: AggRowsResult['results'][number] = { ...r._id, nbRequests: r.nbRequests, bytes: Math.round(r.bytes) }
       if (r.resourceTitle) row.resourceTitle = r.resourceTitle
-      if (r.nbRequests) row.meanDuration = r.duration / r.nbRequests
+      if (r.nbRequests) row.meanDuration = Math.round(r.duration / r.nbRequests * 1000) / 1000
       return row
     })
   }

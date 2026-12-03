@@ -41,14 +41,14 @@ export const root: AgentRoot = {
 export const aggregateRequests: AgentOperation = {
   name: 'aggregate_requests',
   title: { en: 'Aggregate requests metrics', fr: 'Agréger les métriques de requêtes' },
-  description: 'Count the HTTP requests received by the active account\'s datasets and applications over a period, filtered and grouped by the dimensions given in split. Returns one row per group with nbRequests, bytes and meanDuration (seconds), sorted by day then by number of requests.',
+  description: 'Count the HTTP requests received by the active account\'s datasets and applications over a period, filtered and grouped by the dimensions given in split. Returns one row per group with nbRequests, bytes and meanDuration (seconds, to the millisecond), sorted by day then by number of requests.',
   params: {
     start: { description: 'First day of the period, format YYYY-MM-DD.' },
     end: { description: 'Last day of the period (included), format YYYY-MM-DD.' },
     split: {
       description: 'Dimensions to group by, as an array. Example: ["resource"] for the most used resources, ["day", "operationTrack"] for a time series per kind of usage, [] for the totals of the period. Omitted means ["day"].'
     },
-    resourceId: { description: 'Restrict to some resources, as an array of dataset or application ids. Combine with resourceType.' },
+    resourceId: { description: 'Restrict to some resources, as an array of dataset or application ids (the id, not the slug, even when an older id reads like one). Combine with resourceType. Split by resource, each row gives the resourceTitle.' },
     size: { default: 100, maximum: 1000, description: 'Maximum number of rows. The response count says how many groups exist in total.' }
   },
   fixed: { format: 'rows' },
