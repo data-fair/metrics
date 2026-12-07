@@ -68,8 +68,8 @@ fr:
 </i18n>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import type { TotalDef } from '~/components/chart/chart-totals.vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
   filter: Record<string, any>

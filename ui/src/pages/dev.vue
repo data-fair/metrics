@@ -25,13 +25,9 @@
       </v-btn>
     </v-toolbar-items>
     <v-spacer />
-    <personal-menu />
+    <df-personal-menu />
   </v-app-bar>
 </template>
-
-<script setup lang="ts">
-import personalMenu from '@data-fair/lib-vuetify/personal-menu.vue'
-</script>
 
 <style scoped>
 </style>
