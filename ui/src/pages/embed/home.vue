@@ -46,7 +46,6 @@
               density="compact"
               color="admin"
               class="mr-4"
-              hide-details
               clearable
               multiple
               chips
@@ -66,7 +65,6 @@
             color="admin"
             density="compact"
             class="ml-4 flex-grow-0 flex-shrink-0 text-admin text-no-wrap"
-            hide-details
           />
           <!-- the export is built for the active account only, it does not follow the super admin view -->
           <v-btn
@@ -212,7 +210,6 @@
           density="compact"
           max-width="400"
           class="mr-4 my-2"
-          hide-details
           clearable
           multiple
         >
@@ -242,7 +239,6 @@
           density="compact"
           max-width="400"
           class="mr-4 my-2"
-          hide-details
           clearable
           multiple
         >
@@ -270,7 +266,6 @@
           density="compact"
           max-width="400"
           class="mr-4 my-2"
-          hide-details
           clearable
           multiple
         >

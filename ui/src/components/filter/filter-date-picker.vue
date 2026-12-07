@@ -7,7 +7,6 @@
     variant="outlined"
     density="compact"
     class="mr-4"
-    hide-details
     @update:model-value="(v: any) => $emit('update:modelValue', date.toISO(v))"
   />
 </template>

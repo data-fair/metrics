@@ -8,7 +8,6 @@
     class="mr-4 flex-grow-1"
     min-width="200"
     max-width="400"
-    hide-details
     @update:model-value="setPeriod"
   />
   <filter-date-picker
