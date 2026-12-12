@@ -20,7 +20,7 @@
     "exceljs": "^4.4.0",
     "express": "^5.2.0",
     "http-terminator": "^3.2.0",
-    "mongodb": "^6.17.0",
+    "mongodb": "^7.9.0",
     "prom-client": "^15.1.3"
   }
 }
