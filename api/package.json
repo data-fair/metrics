@@ -13,14 +13,14 @@
   "dependencies": {
     "@data-fair/lib-common-types": "^1.27.0",
     "@data-fair/lib-express": "^2.2.0",
-    "@data-fair/lib-node": "^3.1.0",
+    "@data-fair/lib-node": "^4.0.0",
     "camel-case": "^4.1.2",
     "config": "^5.0.1",
     "dayjs": "^1.11.7",
     "exceljs": "^4.4.0",
     "express": "^5.2.0",
     "http-terminator": "^3.2.0",
-    "mongodb": "^6.17.0",
+    "mongodb": "^7.10.1",
     "prom-client": "^15.1.3"
   }
 }

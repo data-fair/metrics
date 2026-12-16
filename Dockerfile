@@ -1,7 +1,7 @@
 # =============================
 # Base Node image
 # =============================
-FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS base
+FROM node:24.24.0-alpine3.25@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 
 RUN apk upgrade --no-cache
 
@@ -94,9 +94,9 @@ COPY --from=types /app/api/doc api/doc
 COPY --from=types /app/api/config api/config
 COPY --from=api-installer /app/api/node_modules api/node_modules
 COPY --from=ui /app/ui/dist ui/dist
-ADD package.json README.md LICENSE BUILD.json* ./
 # artificially create a dependency to "daemon" target for better caching in github ci
 COPY --from=daemon /app/package.json package.json
+ADD package.json README.md LICENSE BUILD.json* ./
 EXPOSE 8080
 EXPOSE 9090
 USER node
