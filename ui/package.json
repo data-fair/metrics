@@ -18,6 +18,8 @@
     "@mdi/js": "^7.4.47",
     "@vitejs/plugin-vue": "^6.0.0",
     "chart.js": "^4.4.8",
+    "dayjs": "^1.11.23",
+    "ofetch": "^1.5.1",
     "sass-embedded": "^1.89.2",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-vue-components": "^32.1.0",
