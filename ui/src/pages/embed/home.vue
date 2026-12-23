@@ -2,7 +2,6 @@
   <v-container data-iframe-height>
     <v-toolbar
       class="mb-4"
-      variant="tonal"
       height="auto"
       rounded
     >
@@ -115,7 +114,11 @@
 
         <!-- super admin: every request whatever its status, its volume and its error rate -->
         <template v-if="showAll">
-          <v-row density="compact">
+          <!-- without its aggregation, the chart below shows the error -->
+          <v-row
+            v-if="!statusClassFailed"
+            density="compact"
+          >
             <v-col
               v-for="(metric, i) in adminMetrics"
               :key="i"
@@ -142,7 +145,8 @@
               :periods="periods"
               :labels="statusClassLabels"
               category="statusClass"
-              @update:agg="(v: any) => statusClassAgg = v"
+              @update:agg="onStatusClassAgg"
+              @error="statusClassFailed = true"
             />
             <chart-categories
               :title="t('chartTitles.bytesByOperationTrack')"
@@ -178,6 +182,7 @@
           :periods="periods"
           category="resource"
           @update:agg="(v: any) => aggResultDataAPI = v"
+          @error="failedOptions.dataset = true"
         />
         <chart-categories
           :title="t('chartTitles.applicationOpenings')"
@@ -189,7 +194,6 @@
 
       <v-toolbar
         class="my-4"
-        variant="tonal"
         height="auto"
         rounded
       >
@@ -203,7 +207,7 @@
         <!-- Dataset filter -->
         <v-autocomplete
           v-model="datasets"
-          :loading="!aggResultDataAPI"
+          :loading="!aggResultDataAPI && !failedOptions.dataset"
           :items="datasetItems"
           :label="t('dataset')"
           variant="outlined"
@@ -290,6 +294,7 @@
         :periods="periods"
         @update:referer-domain-agg="(v: any) => refererDomainChartAgg = v"
         @update:user-class-agg="(v: any) => userClassChartAgg = v"
+        @error="category => failedOptions[category] = true"
       />
     </template>
   </v-container>
@@ -399,10 +404,12 @@ const userClassChartAgg = ref<any>(null)
 // filter, same current period), they are not requested a second time
 const refererDomainAgg = computed(() => refererDomains.value.length ? fetchedRefererDomainAgg.value : refererDomainChartAgg.value)
 const userClassAgg = computed(() => userClasses.value.length ? fetchedUserClassAgg.value : userClassChartAgg.value)
+// a filter whose chart failed has no options to wait for
+const failedOptions = reactive({ dataset: false, refererDomain: false, userClass: false })
 const fetchedRefererDomainLoading = ref(false)
 const fetchedUserClassLoading = ref(false)
-const refererDomainLoading = computed(() => refererDomains.value.length ? fetchedRefererDomainLoading.value : !refererDomainChartAgg.value)
-const userClassLoading = computed(() => userClasses.value.length ? fetchedUserClassLoading.value : !userClassChartAgg.value)
+const refererDomainLoading = computed(() => refererDomains.value.length ? fetchedRefererDomainLoading.value : !refererDomainChartAgg.value && !failedOptions.refererDomain)
+const userClassLoading = computed(() => userClasses.value.length ? fetchedUserClassLoading.value : !userClassChartAgg.value && !failedOptions.userClass)
 
 const datasetItems = computed(() => {
   if (!aggResultDataAPI.value) return []
@@ -481,6 +488,11 @@ const operationTrackLabels = computed<Record<string, string>>(() => Object.fromE
 // totals by status class of the current and previous periods, whatever the status: the
 // aggregation of the requests / status class chart, not requested a second time
 const statusClassAgg = ref<{ current: any, previous: any } | null>(null)
+const statusClassFailed = ref(false)
+const onStatusClassAgg = (agg: any) => {
+  statusClassAgg.value = agg
+  statusClassFailed.value = false
+}
 watch([periods, adminFilter], () => { statusClassAgg.value = null }, { deep: true })
 
 const getTrend = (current: number, previous: number) => current > previous ? 'up' : current < previous ? 'down' : 'neutral'

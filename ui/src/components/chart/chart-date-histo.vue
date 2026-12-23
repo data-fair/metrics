@@ -3,6 +3,7 @@
     :title="title"
     :aspect-ratio="aspectRatio"
     :loading="loading"
+    :error="fetchError"
   >
     <canvas ref="canvas" />
   </layout-resizable-card>
@@ -37,6 +38,7 @@ const { t, locale } = useI18n()
 
 const aggResult = ref<any>(null)
 const loading = ref(false)
+const fetchError = ref<any>(null)
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 let chartInstance: InstanceType<typeof chart.Chart> | null = null
 
@@ -90,36 +92,39 @@ let fetchId = 0
 const fetchData = async () => {
   const id = ++fetchId
   loading.value = true
-  const result = await $fetch('daily-api-metrics/_agg', {
-    query: { split: 'day', ...props.filter, start: props.periods.current.start, end: props.periods.current.end }
-  })
-  if (id !== fetchId) return
-  aggResult.value = result
+  try {
+    const result = await $fetch('daily-api-metrics/_agg', {
+      query: { split: 'day', ...props.filter, start: props.periods.current.start, end: props.periods.current.end }
+    })
+    if (id !== fetchId) return
+    aggResult.value = result
+    fetchError.value = null
+  } catch (error) {
+    if (id !== fetchId) return
+    fetchError.value = error
+  }
   loading.value = false
 }
 
-const updateChart = async () => {
-  await fetchData()
-  if (chartInstance && chartConfig.value) {
-    chartInstance.options = chartConfig.value.options as any
-    chartInstance.data = chartConfig.value.data
-    chartInstance.update()
+// after the render: the canvas is hidden while an error shows
+watch(chartConfig, () => {
+  if (!canvas.value || !chartConfig.value) return
+  if (!chartInstance) {
+    chartInstance = new chart.Chart(canvas.value, chartConfig.value as any)
+    return
   }
-}
+  chartInstance.options = chartConfig.value.options as any
+  chartInstance.data = chartConfig.value.data
+  chartInstance.update()
+}, { flush: 'post' })
 
-watch(() => props.periods, () => updateChart())
+watch(() => props.periods, () => fetchData())
 watch(() => props.filter, (oldValue, newValue) => {
   if (JSON.stringify(oldValue) === JSON.stringify(newValue)) return
-  updateChart()
+  fetchData()
 })
 
-onMounted(async () => {
-  await fetchData()
-  if (chartInstance) chartInstance.destroy()
-  if (canvas.value && chartConfig.value) {
-    chartInstance = new chart.Chart(canvas.value, chartConfig.value as any)
-  }
-})
+onMounted(() => fetchData())
 
 onUnmounted(() => {
   if (chartInstance) chartInstance.destroy()

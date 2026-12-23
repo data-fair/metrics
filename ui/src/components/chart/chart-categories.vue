@@ -4,6 +4,7 @@
     :title="title"
     :aspect-ratio="aspectRatio"
     :loading="loading"
+    :error="fetchError"
   >
     <canvas ref="canvas" />
   </layout-resizable-card>
@@ -18,7 +19,6 @@ en:
   others: "{nb} others | {nb} other | {nb} others"
   requestsTooltip: "{nb} requests totalling {bytes} | {nb} request totalling {bytes} | {nb} requests totalling {bytes}"
   previousRequestsTooltip: "{nb} requests totalling {bytes} over the previous period | {nb} request totalling {bytes} over the previous period | {nb} requests totalling {bytes} over the previous period"
-  fetchError: Error while fetching the metrics
   userClass:
     anonymous: Anonymous
     owner: Owner
@@ -39,7 +39,6 @@ fr:
   others: "{nb} autre | {nb} autre | {nb} autres"
   requestsTooltip: "{nb} requête cumulant {bytes} | {nb} requête cumulant {bytes} | {nb} requêtes cumulant {bytes}"
   previousRequestsTooltip: "{nb} requête cumulant {bytes} sur la période précédente | {nb} requête cumulant {bytes} sur la période précédente | {nb} requêtes cumulant {bytes} sur la période précédente"
-  fetchError: Erreur pendant la récupération des métriques
   userClass:
     anonymous: Anonyme
     owner: Propriétaire
@@ -76,9 +75,9 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   'update:agg': [value: any]
+  error: [error: any]
 }>()
 
-const uiNotif = useUiNotif()
 const display = useDisplay()
 const theme = useTheme()
 const { t, te, locale } = useI18n()
@@ -112,6 +111,7 @@ const getLabel = (serie: any, category: string, labels: Record<string, string> |
 
 const aggResult = ref<any>(null)
 const loading = ref(false)
+const fetchError = ref<any>(null)
 const large = ref(false)
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 let chartInstance: InstanceType<typeof chart.Chart> | null = null
@@ -202,20 +202,14 @@ const chartConfig = computed(() => {
   }
 })
 
-const fetchPeriod = async (period: { start: string, end: string }) => {
-  try {
-    return await $fetch('daily-api-metrics/_agg', {
-      query: {
-        split: props.category,
-        ...props.filter,
-        start: period.start,
-        end: period.end
-      }
-    })
-  } catch (error: any) {
-    uiNotif.sendUiNotif({ msg: t('fetchError'), error })
+const fetchPeriod = (period: { start: string, end: string }): Promise<any> => $fetch('daily-api-metrics/_agg', {
+  query: {
+    split: props.category,
+    ...props.filter,
+    start: period.start,
+    end: period.end
   }
-}
+})
 
 const serieKey = (serie: any) => {
   if (props.category === 'resource') return serie.key.resource.id
@@ -229,15 +223,21 @@ let fetchId = 0
 const fetchData = async () => {
   const id = ++fetchId
   loading.value = true
-  const [aggResultCurrent, aggResultPrevious] = await Promise.all([
-    fetchPeriod(props.periods.current),
-    fetchPeriod(props.periods.previous)
-  ])
-  if (id !== fetchId) return
-  if (!aggResultCurrent || !aggResultPrevious) {
+  let aggResultCurrent: any, aggResultPrevious: any
+  try {
+    [aggResultCurrent, aggResultPrevious] = await Promise.all([
+      fetchPeriod(props.periods.current),
+      fetchPeriod(props.periods.previous)
+    ])
+  } catch (error) {
+    if (id !== fetchId) return
+    fetchError.value = error
     loading.value = false
+    emit('error', error)
     return
   }
+  if (id !== fetchId) return
+  fetchError.value = null
   emit('update:agg', {
     current: JSON.parse(JSON.stringify(aggResultCurrent)),
     previous: JSON.parse(JSON.stringify(aggResultPrevious))
@@ -258,13 +258,17 @@ const fetchData = async () => {
   if (props.category === 'refererApp') fetchAppTitles([...aggResultCurrent.series, ...aggResultPrevious.series]).catch(() => {})
 }
 
+// after the render: the canvas is hidden while an error shows
 watch(chartConfig, () => {
-  if (chartInstance && chartConfig.value) {
-    chartInstance.options = chartConfig.value.options as any
-    chartInstance.data = chartConfig.value.data
-    chartInstance.update()
+  if (!canvas.value || !chartConfig.value) return
+  if (!chartInstance) {
+    chartInstance = new chart.Chart(canvas.value, chartConfig.value as any)
+    return
   }
-})
+  chartInstance.options = chartConfig.value.options as any
+  chartInstance.data = chartConfig.value.data
+  chartInstance.update()
+}, { flush: 'post' })
 
 watch(() => props.periods, () => fetchData())
 watch(() => props.filter, (oldValue, newValue) => {
@@ -272,13 +276,7 @@ watch(() => props.filter, (oldValue, newValue) => {
   fetchData()
 })
 
-onMounted(async () => {
-  await fetchData()
-  if (chartInstance) chartInstance.destroy()
-  if (canvas.value && chartConfig.value) {
-    chartInstance = new chart.Chart(canvas.value, chartConfig.value as any)
-  }
-})
+onMounted(() => fetchData())
 
 onUnmounted(() => {
   if (chartInstance) chartInstance.destroy()

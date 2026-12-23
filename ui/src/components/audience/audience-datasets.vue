@@ -21,6 +21,7 @@
       :periods="periods"
       category="refererDomain"
       @update:agg="(v: any) => emit('update:refererDomainAgg', v.current)"
+      @error="emit('error', 'refererDomain')"
     />
     <chart-categories
       :title="t('requestsByUserClass')"
@@ -28,6 +29,7 @@
       :periods="periods"
       category="userClass"
       @update:agg="(v: any) => emit('update:userClassAgg', v.current)"
+      @error="emit('error', 'userClass')"
     />
     <chart-categories
       :title="t('requestsByApplication')"
@@ -80,6 +82,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'update:refererDomainAgg': [agg: any]
   'update:userClassAgg': [agg: any]
+  error: [category: 'refererDomain' | 'userClass']
 }>()
 
 const { t } = useI18n()
