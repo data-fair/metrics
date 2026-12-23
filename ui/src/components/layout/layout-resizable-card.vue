@@ -23,7 +23,18 @@
         />
       </v-card-title>
       <v-card-text>
-        <v-responsive :aspect-ratio="aspectRatio">
+        <v-alert
+          v-if="error"
+          :text="t('fetchError', { msg: getErrorMsg(error) })"
+          type="error"
+          variant="outlined"
+          density="compact"
+        />
+        <!-- hidden, not unmounted: the chart keeps its canvas for the next fetch -->
+        <v-responsive
+          v-show="!error"
+          :aspect-ratio="aspectRatio"
+        >
           <v-progress-linear
             :indeterminate="loading"
             color="primary"
@@ -41,18 +52,23 @@
 en:
   collapse: Collapse
   expand: Expand
+  fetchError: "Error while fetching the metrics: {msg}"
 fr:
   collapse: Réduire
   expand: Agrandir
+  fetchError: "Erreur pendant la récupération des métriques : {msg}"
 </i18n>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 import { useI18n } from 'vue-i18n'
 
 defineProps<{
   title: string
   aspectRatio?: number
   loading?: boolean
+  /** shown in the chart's place */
+  error?: any
 }>()
 
 const emit = defineEmits<{

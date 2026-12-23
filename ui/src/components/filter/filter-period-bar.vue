@@ -2,7 +2,6 @@
   <!-- the period picker at the top of every embed page, the page's own actions in the default slot -->
   <v-toolbar
     class="mb-4"
-    variant="tonal"
     height="auto"
     rounded
   >

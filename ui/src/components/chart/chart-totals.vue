@@ -1,6 +1,17 @@
 <template>
   <!-- a row of totals over the current period, compared to the previous one -->
-  <v-row density="compact">
+  <v-alert
+    v-if="fetchError"
+    :text="t('fetchError', { msg: getErrorMsg(fetchError) })"
+    type="error"
+    variant="outlined"
+    density="compact"
+    class="mb-4"
+  />
+  <v-row
+    v-else
+    density="compact"
+  >
     <v-col
       v-for="(total, i) in totals"
       :key="i"
@@ -15,12 +26,15 @@
 <i18n lang="yaml">
 en:
   onPreviousPeriod: "{value} over the previous period"
+  fetchError: "Error while fetching the metrics: {msg}"
 fr:
   onPreviousPeriod: "{value} sur la période précédente"
+  fetchError: "Erreur pendant la récupération des métriques : {msg}"
 </i18n>
 
 <script setup lang="ts">
 import formatBytes from '@data-fair/lib-vue/format/bytes.js'
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 import { useI18n } from 'vue-i18n'
 
 export type TotalDef = {
@@ -38,6 +52,7 @@ const props = defineProps<{
 const { t, locale } = useI18n()
 
 const results = ref<{ current: any, previous: any }[] | null>(null)
+const fetchError = ref<any>(null)
 
 const fetchTotals = (filter: Record<string, any>, period: { start: string, end: string }) => $fetch('daily-api-metrics/_agg', {
   query: { split: '', ...filter, start: period.start, end: period.end }
@@ -48,6 +63,7 @@ let fetchId = 0
 watch(() => [props.periods, props.defs.map(def => def.filter)], async () => {
   const id = ++fetchId
   results.value = null
+  fetchError.value = null
   const { current, previous } = props.periods
   try {
     const fetched = await Promise.all(props.defs.map(async (def) => {
@@ -55,8 +71,8 @@ watch(() => [props.periods, props.defs.map(def => def.filter)], async () => {
       return { current: c, previous: p }
     }))
     if (id === fetchId) results.value = fetched
-  } catch {
-    // the cards stay in their loading state, the charts of the page notify the error
+  } catch (error) {
+    if (id === fetchId) fetchError.value = error
   }
 }, { immediate: true, deep: true })
 
